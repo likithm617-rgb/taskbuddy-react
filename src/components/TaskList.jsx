@@ -1,16 +1,8 @@
 ﻿export default function TaskList({ tasks, updateTask, deleteTask }) {
-  const toggleComplete = (index) => {
-    const updatedTask = {
-      ...tasks[index],
-      completed: !tasks[index].completed,
-    };
-    updateTask(updatedTask, index);
-  };
-
   return (
     <ul className="task-list">
-      {tasks.map((item, index) => (
-        <li key={index} className={item.completed ? "completed" : ""}>
+      {tasks.map((item) => (
+        <li key={item.id} className={item.completed ? "completed" : ""}>
           <div>
             <span>{item.text}</span>
             <small>
@@ -19,10 +11,13 @@
             </small>
           </div>
           <div>
-            <button type="button" onClick={() => toggleComplete(index)}>
+            <button
+              type="button"
+              onClick={() => updateTask({ ...item, completed: !item.completed })}
+            >
               {item.completed ? "Undo" : "Complete"}
             </button>
-            <button type="button" onClick={() => deleteTask(index)}>
+            <button type="button" onClick={() => deleteTask(item.id)}>
               Delete
             </button>
           </div>
